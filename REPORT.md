@@ -11,7 +11,7 @@ BloodLink models how a regional blood center could share units among hospitals b
 
 GitHub · [github.com/alfonsovalle06/BloodLink-Project](https://github.com/alfonsovalle06/BloodLink-Project)
 
-Live app shared by the team · [http://76.170.14.111:8501/](http://76.170.14.111:8501/)
+Streamlit Community Cloud · [bloodlink-cpsc335-group12.streamlit.app](https://bloodlink-cpsc335-group12.streamlit.app/)
 
 ## 3. Self-check result
 
@@ -96,4 +96,4 @@ We used the suggested work split in the README to plan our roles.
 
 **Alfonso Valle.** Alfonso implemented the core algorithms and submitted the project setup check. He also set up and shared the GitHub repository.
 
-**Soheil Douzandeh.** Soheil diagnosed the binary search issue and verified that all eight parts passed on his Mac. He documented the performance results and prepared the report and demo walkthrough.
+**Soheil Douzandeh.** Soheil diagnosed the binary search issue and verified that all eight parts passed on his Mac. He documented the performance results and prepared the report and demo walkthrough. He deployed BloodLink to Streamlit Community Cloud and verified public access on his phone using cellular data.

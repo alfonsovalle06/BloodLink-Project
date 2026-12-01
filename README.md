@@ -4,6 +4,8 @@ Regional blood-unit sharing planner
 
 CPSC 335 Algorithm Engineering - Final Project (pairs). All data is simulated for learning.
 
+[BloodLink live demo · Group 12](https://bloodlink-cpsc335-group12.streamlit.app/)
+
 ## Quick start
 ```
 pip install -r requirements.txt
