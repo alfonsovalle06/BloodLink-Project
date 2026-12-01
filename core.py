@@ -108,11 +108,12 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    def lower_bound(sorted_items, target, key=lambda x: x):lo = 0
+    lo = 0
     hi = len(sorted_items)
 
     while lo < hi:
         middle = (lo + hi) // 2
+
         if key(sorted_items[middle]) < target:
             lo = middle + 1
         else:
