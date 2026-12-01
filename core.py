@@ -45,7 +45,8 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-   
+
+
 def build_index(records, key):
     index = {}
     duplicates = []
@@ -75,6 +76,8 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
+
+
 def merge_sort(items, key=lambda x: x):
     if len(items) <= 1:
         return list(items)
@@ -98,6 +101,7 @@ def merge_sort(items, key=lambda x: x):
     merged.extend(left[left_i:])
     merged.extend(right[right_i:])
     return merged
+
 
 def lower_bound(sorted_items, target, key=lambda x: x):
     """Binary search on a list already sorted by key.
@@ -134,6 +138,7 @@ class MinHeap:
 
     For index i: parent = (i - 1) // 2, children = 2*i + 1 and 2*i + 2.
     """
+
     def __init__(self):
         self._a = []
         self._count = 0
@@ -305,7 +310,6 @@ def bfs_reachable(graph, start, blocked_edge=None):
     return distances
 
 
-
 def dijkstra(graph, start):
     """Shortest paths from start (all weights >= 0). Use YOUR MinHeap.
 
@@ -334,8 +338,6 @@ def dijkstra(graph, start):
                 heap.push(candidate, neighbor)
 
     return distances, previous
-
-
 
 
 def path_to(prev, target):
@@ -489,9 +491,8 @@ def tour_brute_force(start, stops, dist):
     return best_order, best_cost
 
 
-
 def tour_heuristic(start, stops, dist):
-    
+
     if not stops:
         return [start], 0
 
@@ -552,6 +553,8 @@ def tour_heuristic(start, stops, dist):
 # =====================================================================
 # GIVEN - timing helper for the speed report               (Weeks 3, 13)
 # =====================================================================
+
+
 def time_it(func, *args, repeat=3):
     """GIVEN (do not change). Best wall-clock time in seconds over `repeat` runs."""
     best = None
