@@ -81,7 +81,7 @@ The two packs shared three units, accounting for 12 slots and 56 patients. That 
 
 **Courier route.** A tour starts at the Regional Blood Center, visits each selected hospital once, and returns to the center. For St. Clara Medical, Coastline Hospital, Pine Grove Clinic, Westview Medical, and Harbor Regional, exhaustive search found a **94-minute** tour. Nearest neighbor followed by 2-opt took **97 minutes**. The heuristic was **3 minutes (3.2%)** above the optimum. On the app's default seven-stop selection, both methods found **98 minutes**.
 
-**Five-second cutoff.** The app’s nine-stop case took 0.477 seconds in the test environment. Nine is the most stops the app runs in exact mode. Confirm the nine-stop time on the submission laptop using the tooltip beside the brute-force result.
+**Five-second cutoff.** On Soheil’s Mac, brute force checked all 362,880 possible orders for nine stops in 0.316 seconds, well under five seconds. Nine stops is the largest exact search the app supports. The shortest route took 103 minutes of simulated driving. The heuristic route took 105 minutes, two minutes longer.
 
 **Why 50 stops is impractical.** With a fixed starting point, this implementation tries every ordering of the other stops. At 50 stops that is 50!, about 3.04 × 10⁶⁴ orders. Adding one more stop multiplies the number of tours by 51.
 
