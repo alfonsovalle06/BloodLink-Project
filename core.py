@@ -45,21 +45,7 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-   
-def build_index(records, key):
-    index = {}
-    duplicates = []
-    seen = set()
-
-    for record in records:
-        value = record[key]
-        if value in seen:
-            duplicates.append(value)
-        else:
-            seen.add(value)
-            index[value] = record
-
-    return index, duplicates
+    raise NotImplementedError("Part 1: build_index")
 
 
 # =====================================================================
@@ -75,29 +61,8 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-def merge_sort(items, key=lambda x: x):
-    if len(items) <= 1:
-        return list(items)
+    raise NotImplementedError("Part 2: merge_sort")
 
-    middle = len(items) // 2
-    left = merge_sort(items[:middle], key=key)
-    right = merge_sort(items[middle:], key=key)
-
-    merged = []
-    left_i = 0
-    right_i = 0
-
-    while left_i < len(left) and right_i < len(right):
-        if key(left[left_i]) <= key(right[right_i]):
-            merged.append(left[left_i])
-            left_i += 1
-        else:
-            merged.append(right[right_i])
-            right_i += 1
-
-    merged.extend(left[left_i:])
-    merged.extend(right[right_i:])
-    return merged
 
 def lower_bound(sorted_items, target, key=lambda x: x):
     """Binary search on a list already sorted by key.
@@ -108,17 +73,7 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    def lower_bound(sorted_items, target, key=lambda x: x):lo = 0
-    hi = len(sorted_items)
-
-    while lo < hi:
-        middle = (lo + hi) // 2
-        if key(sorted_items[middle]) < target:
-            lo = middle + 1
-        else:
-            hi = middle
-
-    return lo
+    raise NotImplementedError("Part 2: lower_bound")
 
 
 # =====================================================================
@@ -133,64 +88,28 @@ class MinHeap:
 
     For index i: parent = (i - 1) // 2, children = 2*i + 1 and 2*i + 2.
     """
+
     def __init__(self):
-        self._a = []
-        self._count = 0
+        self._a = []          # the heap array
+        self._count = 0       # insertion counter for tie-breaking
 
     def __len__(self):
         return len(self._a)
 
     def push(self, priority, item):
-        self._a.append((priority, self._count, item))
-        self._count += 1
-        child = len(self._a) - 1
-
-        while child > 0:
-            parent = (child - 1) // 2
-            if self._a[parent][:2] <= self._a[child][:2]:
-                break
-            self._a[parent], self._a[child] = self._a[child], self._a[parent]
-            child = parent
+        """Add an item. Append at the end, then 'bubble up'. O(log n)."""
+        raise NotImplementedError("Part 3: MinHeap.push")
 
     def peek(self):
-        if not self._a:
-            raise IndexError("peek from empty heap")
-
-        priority, _counter, item = self._a[0]
-        return priority, item
+        """Return (priority, item) with the smallest priority without removing it.
+        Raise IndexError if the heap is empty. O(1)."""
+        raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
-        if not self._a:
-            raise IndexError("pop from empty heap")
-
-        smallest = self._a[0]
-        last = self._a.pop()
-
-        if self._a:
-            self._a[0] = last
-            parent = 0
-            size = len(self._a)
-
-            while True:
-                left = 2 * parent + 1
-                right = left + 1
-                smallest_child = parent
-
-                if left < size and self._a[left][:2] < self._a[smallest_child][:2]:
-                    smallest_child = left
-                if right < size and self._a[right][:2] < self._a[smallest_child][:2]:
-                    smallest_child = right
-                if smallest_child == parent:
-                    break
-
-                self._a[parent], self._a[smallest_child] = (
-                    self._a[smallest_child],
-                    self._a[parent],
-                )
-                parent = smallest_child
-
-        priority, _counter, item = smallest
-        return priority, item
+        """Remove and return (priority, item) with the smallest priority.
+        Move the last entry to the top, then 'bubble down'.
+        Raise IndexError if the heap is empty. O(log n)."""
+        raise NotImplementedError("Part 3: MinHeap.pop")
 
 
 # =====================================================================
